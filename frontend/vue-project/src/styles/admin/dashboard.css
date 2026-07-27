@@ -1,0 +1,189 @@
+/* src/styles/clerk/dashboard.css */
+/* 营业员主控台样式 - 无图标极简版 */
+
+.clerk-dashboard {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==================== 顶部导航栏 ==================== */
+.top-bar {
+  height: 64px;
+  background: white;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  z-index: 201;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  white-space: nowrap;
+}
+
+.welcome-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.welcome-info .user-role {
+  background: var(--primary-color);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.welcome-info .username {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logout-btn {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.logout-btn:hover {
+  background-color: #fee2e2;
+  border-color: var(--danger-color);
+  color: var(--danger-color);
+}
+
+/* ==================== 主体布局 ==================== */
+.dashboard-body {
+  flex: 1;
+  display: flex;
+  min-height: calc(100vh - 64px);
+}
+
+/* ==================== 侧边栏 ==================== */
+.sidebar {
+  width: 200px; /* 没图标了，侧边栏可以稍微窄一点点，或者保持 220 */
+  background: white;
+  border-right: 1px solid var(--border-color);
+  padding: 24px 0;
+  overflow-y: auto;
+  z-index: 50;
+  position: relative;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-item {
+  margin-bottom: 8px;
+  padding: 0 12px;
+}
+
+/* 🟢 链接样式 - 纯文字版 */
+.menu-link {
+  /* 使用 block，文字天然靠左 */
+  display: block; 
+  
+  /* 上下 12px，左右 20px (稍微加大左右间距，好看) */
+  padding: 12px 20px; 
+  
+  width: 100%;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 15px;     
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  text-align: left; /* 确保左对齐 */
+}
+
+.menu-link:hover {
+  background-color: #f8fafc;
+  color: var(--text-primary);
+}
+
+.menu-link.active {
+  background-color: #eef2ff;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+
+
+/* ==================== 主内容区 ==================== */
+.main-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  margin-left: 0;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.page-subtitle {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    top: 64px;
+    height: calc(100vh - 64px);
+    transition: left 0.3s ease;
+  }
+  .sidebar.open { left: 0; }
+  .welcome-info { display: none; }
+}
